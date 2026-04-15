@@ -1,0 +1,96 @@
+{% extends "educational/base.html" %}
+{% load static %}
+ 
+{% block title %}Contact Us{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{% static 'educational/css/contact.css' %}">
+{% endblock %}
+
+{% block navbar %}
+    {% include "educational/navbar.html" %}
+{% endblock %}
+
+{% block content %}
+<!-- Contact Us Page -->
+ <style>
+    .alert-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin: 10px;
+    }
+    
+    .alert {
+        background-color: #e6ffe6;
+        color: #2e7d32;
+        padding: 15px 25px;
+        border-radius: 8px;
+        border: 1px solid #81c784;
+        font-weight: 500;
+        text-align: center;
+        max-width: 600px;
+        width: 90%;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+ </style>
+
+    <!-- ✅ Success / Info Message -->
+    {% if messages %}
+    <div class="alert-container">
+        {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+<div class="contact-container">
+
+
+
+    <!-- Left Section: Contact Information -->
+    <section class="contact-info">
+        <h2>Contact Information</h2>
+        <p><strong>Address:</strong><br>21/412, Gota<br>Ahmedabad, Gujarat, 382184</p>
+        <p><strong>Phone:</strong><br>+91 8000139017</p>
+        <p><strong>Email:</strong><br><a href="mailto:contact@theguru.com">contact@theguru.com</a></p>
+        <p><strong>Follow Us:</strong></p>
+        <p>Facebook: <a href="https://www.facebook.com/theguru">theguru</a></p>
+        <p>Twitter: <a href="https://twitter.com/theguru">theguru</a></p>
+        <p>Instagram: <a href="https://www.instagram.com/theguru">theguru</a></p>
+    </section>
+
+    <!-- Right Section: Contact Form -->
+    <section class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form action="{% url 'submit_form' %}" method="POST">
+            {% csrf_token %}
+            
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number (optional):</label>
+            <input type="tel" id="phone" name="phone">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+</div>
+
+<script>
+    function toggleMenu() {
+        const navLinks = document.querySelector('.nav-links');
+        navLinks.classList.toggle('active');
+    }
+</script>
+
+<!-- Optional basic styles for the alert -->
+ 
+
+{% endblock %}

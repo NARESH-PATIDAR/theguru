@@ -1,0 +1,54 @@
+
+{% extends "educational/base.html" %}
+{% load static %}
+
+{% block title %}About us{% endblock %}
+
+{% block extra_styles %}
+    <link rel="stylesheet" href="{% static 'educational/css/aboutus.css' %}">
+{% endblock %}
+{% block navbar %}
+    {% include "educational/navbar.html" %}
+{% endblock %}
+{% block content %}
+ 
+<header>
+    
+    <p>Your trusted partner in education and career success</p>
+</header>
+
+<div class="container">
+    <h2>About Us</h2>
+    <p>At StudySaathi, we are dedicated to providing high-quality solutions, notes, study-related information, and job updates to help you stay ahead in your academic and professional journey. Whether you're preparing for exams or searching for the latest job opportunities, we've got you covered!</p>
+
+    <h3>Meet Our Team</h3>
+
+    <div class="team-member">
+        <img src="{% static 'educational/images/naresh.jpg' %}" alt="Naresh Patidar - The Developer">
+        <div class="details">
+            <h4>NARESH PATIDAR - The Developer</h4>
+            <p><strong>Our Visionary Developer</strong></p>
+            <p>Naresh Patidar is the backbone of StudySaathi’s seamless online experience. As the lead developer, Naresh is responsible for managing and maintaining our website, ensuring it runs smoothly, is user-friendly, and is always up-to-date with the latest features. With a passion for technology and problem-solving, Naresh ensures that our platform provides a seamless, responsive, and secure browsing experience for all our visitors.</p>
+        </div>
+    </div>
+
+    <div class="team-member">
+        <img src="{% static 'educational/images/vivek.jpg' %}" alt="Vivek Puri Goswami - The Content Manager">
+        <div class="details">
+            <h4>VIVEK PURI GOSWAMI - The Content Manager</h4>
+            <p><strong>Our Expert in Educational Content</strong></p>
+            <p>Vivek puri is the mastermind behind all the content you find on theguru. From creating detailed study notes to providing valuable exam tips and job-related resources, Vivek ensures that our platform offers the most relevant, accurate, and easy-to-understand information. With years of experience in educational content creation, Vivek is committed to helping students and job seekers achieve their goals.</p>
+        </div>
+    </div>
+
+    <h3>Our Mission</h3>
+    <p>Our mission is simple: to empower learners and job seekers with the knowledge, resources, and updates they need to succeed. We believe in making education and career growth accessible to everyone, regardless of where they are in their journey.</p>
+
+    <h3>Our Services</h3>
+    <ul>
+        <li><strong>Study Solutions & Notes:</strong> Get access to comprehensive study notes, exam strategies, and other academic resources.</li>
+        <li><strong>Job Updates:</strong> Stay updated with the latest job openings, career tips, and recruitment notifications.</li>
+        <li><strong>Career Guidance:</strong> We provide insightful articles, expert advice, and tools to help you plan and achieve your career goals.</li>
+    </ul>
+</div>
+{% endblock %}
